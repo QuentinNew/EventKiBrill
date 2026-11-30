@@ -43,6 +43,10 @@ Under **Bot > Privileged Gateway Intents**, enable:
 - Add Reactions
 - Manage Threads (required to remove/re-add members to/from a forum post)
 - Mention @everyone, @here and All Roles
+- Manage events
+- Create events
+
+https://discord.com/oauth2/authorize?client_id=1574890091866882099&permissions=17892833963072&integration_type=0&scope=bot
 
 
 ## Running
