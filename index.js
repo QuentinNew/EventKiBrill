@@ -83,11 +83,12 @@ client.on(Events.InteractionCreate, async (interaction) => {
     if (!interaction.isChatInputCommand()) return;
     if (interaction.commandName !== 'eventkibrill' && interaction.commandName !== 'kickkibrill') return;
 
+    await interaction.deferReply({ ephemeral: true });
+
     const channel = interaction.channel;
     if (!channel?.isThread() || channel.parentId !== FORUM_CHANNEL_ID) {
-      await interaction.reply({
+      await interaction.editReply({
         content: 'This command only works inside a post of the configured forum.',
-        ephemeral: true,
       });
       return;
     }
@@ -95,7 +96,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
     if (interaction.commandName === 'eventkibrill') {
       await sendConfirmationMessage(channel);
       console.log(`✅ Confirmation message resent in post "${channel.name}" via /eventkibrill`);
-      await interaction.reply({ content: '✅ Confirmation message resent.', ephemeral: true });
+      await interaction.editReply({ content: '✅ Confirmation message resent.' });
       return;
     }
 
@@ -128,9 +129,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
     }
 
     console.log(`🚪 ${removed} member(s) without ${CONFIRM_EMOJI} removed from post "${channel.name}" via /kickkibrill`);
-    await interaction.reply({
+    await interaction.editReply({
       content: `🚪 Removed ${removed} member(s) who had not reacted ${CONFIRM_EMOJI}.`,
-      ephemeral: true,
     });
   } catch (error) {
     console.error('Error in slash command:', error);
