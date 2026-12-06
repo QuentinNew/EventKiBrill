@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { dateParser } = require('../src/dateParser');
+const { dateParser } = require('../dateParser');
 
 // Fixed "now": Monday 30 November 2026, 19:00 local time
 const NOW = new Date(2026, 10, 30, 19, 0, 0);
